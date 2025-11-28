@@ -3,7 +3,7 @@ package main.periodictablefx;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-public class HelloController {
+public class PeriodicTableController {
     @FXML
     private Label welcomeText;
 

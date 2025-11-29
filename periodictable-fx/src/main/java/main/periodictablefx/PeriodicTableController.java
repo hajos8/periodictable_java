@@ -3,6 +3,7 @@ package main.periodictablefx;
 import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
@@ -26,6 +27,7 @@ public class PeriodicTableController implements Initializable {
 
     @FXML TextField searchField;
     @FXML GridPane periodicGrid;
+    @FXML ComboBox<String> filterComboBox;
 
     @FXML
     public void showElementDetails(Event event) {
@@ -180,6 +182,27 @@ public class PeriodicTableController implements Initializable {
     }
 
     @FXML
+    public void handleFilter(){
+        String selectedGroup = filterComboBox.getValue();
+
+        for (int i = 0; i < periodicGrid.getChildren().size(); i++) {
+            StackPane stackPane = (StackPane) periodicGrid.getChildren().get(i);
+            Label atomicNumberLabel = (Label) stackPane.getChildren().get(3);
+
+            Element element = elements.get(Integer.parseInt(atomicNumberLabel.getText()) - 1);
+
+            if(element != null){
+                if(selectedGroup.equals("All") || element.getGroupBlock().equals(selectedGroup)){
+                    stackPane.setVisible(true);
+                }
+                else{
+                    stackPane.setVisible(false);
+                }
+            }
+        }
+    }
+
+    @FXML
     public void showTable(){
         for (int i = 0; i < elements.size(); i++) {
             Element element = elements.get(i);
@@ -266,6 +289,14 @@ public class PeriodicTableController implements Initializable {
         //System.out.println(System.getProperty("user.dir") + "\\periodic-table-data.csv");
         elements = CSVParser.Parse(System.getProperty("user.dir") + "\\periodic-table-data.csv");
         showTable();
+
+        filterComboBox.getItems().add("All");
+        filterComboBox.setValue("All");
+        for(Element e : elements){
+            if(!filterComboBox.getItems().contains(e.getGroupBlock())){
+                filterComboBox.getItems().add(e.getGroupBlock());
+            }
+        }
 
     }
 }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
@@ -43,6 +44,11 @@
          <children>
             <TextField fx:id="searchField" onAction="#handleSearch" promptText="Search something..." />
             <Button mnemonicParsing="false" onAction="#handleSearch" text="Search" />
+            <ComboBox fx:id="filterComboBox" onAction="#handleFilter" prefWidth="150.0">
+               <HBox.margin>
+                  <Insets left="10.0" />
+               </HBox.margin>
+            </ComboBox>
          </children>
       </HBox>
    </top>

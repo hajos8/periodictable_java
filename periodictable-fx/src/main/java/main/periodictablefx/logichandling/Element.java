@@ -4,25 +4,25 @@ public class Element {
     int atomicNumber;
     String symbol;
     String name;
-    double atomicMass;
+    String atomicMass;
     String cpkHexColor;
     String electronicConfiguration;
-    double electronegativity;
-    int atomicRadius;
+    Double electronegativity;
+    Integer atomicRadius;
     String ionRadius;
-    int vanDelWaalsRadius;
-    int ionizationEnergy;
-    int electronAffinity;
+    Integer vanDelWaalsRadius;
+    Integer ionizationEnergy;
+    Integer electronAffinity;
     int[] oxidationStates;
     String standardState;
     String bondingType;
-    int meltingPoint;
-    int boilingPoint;
-    double density;
+    Integer meltingPoint;
+    Integer boilingPoint;
+    Double density;
     String groupBlock;
     String yearDiscovered;
 
-    public void setVanDelWaalsRadius(int vanDelWaalsRadius) {
+    public void setVanDelWaalsRadius(Integer vanDelWaalsRadius) {
         this.vanDelWaalsRadius = vanDelWaalsRadius;
     }
 
@@ -30,7 +30,7 @@ public class Element {
         this.ionRadius = ionRadius;
     }
 
-    public void setIonizationEnergy(int ionizationEnergy) {
+    public void setIonizationEnergy(Integer ionizationEnergy) {
         this.ionizationEnergy = ionizationEnergy;
     }
 
@@ -38,7 +38,7 @@ public class Element {
         this.electronicConfiguration = electronicConfiguration;
     }
 
-    public void setElectronegativity(double electronegativity) {
+    public void setElectronegativity(Double electronegativity) {
         this.electronegativity = electronegativity;
     }
 
@@ -46,11 +46,11 @@ public class Element {
         this.cpkHexColor = cpkHexColor;
     }
 
-    public void setAtomicRadius(int atomicRadius) {
+    public void setAtomicRadius(Integer atomicRadius) {
         this.atomicRadius = atomicRadius;
     }
 
-    public void setElectronAffinity(int electronAffinity) {
+    public void setElectronAffinity(Integer electronAffinity) {
         this.electronAffinity = electronAffinity;
     }
 
@@ -58,7 +58,7 @@ public class Element {
         this.atomicNumber = atomicNumber;
     }
 
-    public void setAtomicMass(double atomicMass) {
+    public void setAtomicMass(String atomicMass) {
         this.atomicMass = atomicMass;
     }
 
@@ -74,7 +74,7 @@ public class Element {
         this.oxidationStates = oxidationStates;
     }
 
-    public void setBoilingPoint(int boilingPoint) {
+    public void setBoilingPoint(Integer boilingPoint) {
         this.boilingPoint = boilingPoint;
     }
 
@@ -86,7 +86,7 @@ public class Element {
         this.bondingType = bondingType;
     }
 
-    public void setDensity(double density) {
+    public void setDensity(Double density) {
         this.density = density;
     }
 
@@ -94,7 +94,7 @@ public class Element {
         this.groupBlock = groupBlock;
     }
 
-    public void setMeltingPoint(int meltingPoint) {
+    public void setMeltingPoint(Integer meltingPoint) {
         this.meltingPoint = meltingPoint;
     }
 
@@ -107,15 +107,15 @@ public class Element {
         return oxidationStates;
     }
 
-    public int getBoilingPoint() {
+    public Integer getBoilingPoint() {
         return boilingPoint;
     }
 
-    public int getVanDelWaalsRadius() {
+    public Integer getVanDelWaalsRadius() {
         return vanDelWaalsRadius;
     }
 
-    public int getMeltingPoint() {
+    public Integer getMeltingPoint() {
         return meltingPoint;
     }
 
@@ -123,15 +123,15 @@ public class Element {
         return electronicConfiguration;
     }
 
-    public int getIonizationEnergy() {
+    public Integer getIonizationEnergy() {
         return ionizationEnergy;
     }
 
-    public int getElectronAffinity() {
+    public Integer getElectronAffinity() {
         return electronAffinity;
     }
 
-    public int getAtomicRadius() {
+    public Integer getAtomicRadius() {
         return atomicRadius;
     }
 
@@ -139,11 +139,11 @@ public class Element {
         return atomicNumber;
     }
 
-    public double getElectronegativity() {
+    public Double getElectronegativity() {
         return electronegativity;
     }
 
-    public double getAtomicMass() {
+    public String getAtomicMass() {
         return atomicMass;
     }
 
@@ -151,7 +151,7 @@ public class Element {
         return name;
     }
 
-    public double getDensity() {
+    public Double getDensity() {
         return density;
     }
 

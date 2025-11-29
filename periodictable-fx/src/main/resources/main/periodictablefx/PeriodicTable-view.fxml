@@ -39,7 +39,7 @@
               </GridPane>
          </center>
    <top>
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" BorderPane.alignment="CENTER">
          <children>
             <TextField fx:id="searchField" onAction="#handleSearch" promptText="Search something..." />
             <Button mnemonicParsing="false" onAction="#handleSearch" text="Search" />

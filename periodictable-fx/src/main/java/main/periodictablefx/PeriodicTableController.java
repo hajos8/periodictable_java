@@ -1,13 +1,17 @@
 package main.periodictablefx;
 
+import javafx.event.Event;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Paint;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Popup;
 import main.periodictablefx.logichandling.CSVParser;
 import main.periodictablefx.logichandling.Element;
 
@@ -15,11 +19,122 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.ResourceBundle;
 
+import static javafx.geometry.Pos.*;
+
 public class PeriodicTableController implements Initializable {
     public static ArrayList<Element> elements = new ArrayList<>();
 
     @FXML TextField searchField;
     @FXML GridPane periodicGrid;
+
+    @FXML
+    public void showElementDetails(Event event) {
+        StackPane element = (StackPane) event.getSource();
+        Label symbolLabel = (Label) element.getChildren().get(1);
+        String symbol = symbolLabel.getText();
+
+        for(Element e : elements){
+            if(e.getSymbol().equals(symbol)){
+                //create popup with element details
+                Popup popup = new Popup();
+                VBox contentBox = new VBox();
+                contentBox.setStyle("-fx-background-color: white; -fx-border-color: black; -fx-padding: 12; -fx-background-radius: 6; -fx-border-radius: 6;");
+
+                Label detailsLabel = new Label();
+                detailsLabel.setStyle("-fx-padding: 10; -fx-font-size: 20px; -fx-font-weight: bold;");
+                detailsLabel.setText("Details of " + e.getName() + " (" + e.getSymbol() + ")");
+
+                HBox contentHBox = new HBox();
+                contentHBox.setAlignment(CENTER);
+
+                VBox leftBox = new VBox();
+                VBox rightBox = new VBox();
+
+                leftBox.setAlignment(CENTER_RIGHT);
+                rightBox.setAlignment(CENTER_LEFT);
+
+                if(e.getAtomicNumber() != 0) {
+                    leftBox.getChildren().add(new Label("Atomic Number: "));
+                    rightBox.getChildren().add(new Label(String.valueOf(e.getAtomicNumber())));
+                }
+                if(e.getAtomicMass() != null) {
+                    leftBox.getChildren().add(new Label("Atomic Mass: "));
+                    rightBox.getChildren().add(new Label(e.getAtomicMass()));
+                }
+                if(e.getElectronicConfiguration() != null) {
+                    leftBox.getChildren().add(new Label("Electronic Configuration: "));
+                    rightBox.getChildren().add(new Label(e.getElectronicConfiguration()));
+                }
+                if(e.getElectronegativity() != null) {
+                    leftBox.getChildren().add(new Label("Electronegativity: "));
+                    rightBox.getChildren().add(new Label(String.valueOf(e.getElectronegativity())));
+                }
+                if(e.getAtomicRadius() != null) {
+                    leftBox.getChildren().add(new Label("Atomic Radius: "));
+                    rightBox.getChildren().add(new Label(String.valueOf(e.getAtomicRadius())));
+                }
+                if(e.getIonizationEnergy() != null) {
+                    leftBox.getChildren().add(new Label("Ionization Energy: "));
+                    rightBox.getChildren().add(new Label(String.valueOf(e.getIonizationEnergy())));
+                }
+                if(e.getElectronAffinity() != null) {
+                    leftBox.getChildren().add(new Label("Electron Affinity: "));
+                    rightBox.getChildren().add(new Label(String.valueOf(e.getElectronAffinity())));
+                }
+                if(e.getStandardState() != null) {
+                    leftBox.getChildren().add(new Label("Standard State: "));
+                    rightBox.getChildren().add(new Label(e.getStandardState()));
+                }
+                if(e.getBondingType() != null) {
+                    leftBox.getChildren().add(new Label("Bonding Type: "));
+                    rightBox.getChildren().add(new Label(e.getBondingType()));
+                }
+                if(e.getGroupBlock() != null) {
+                    leftBox.getChildren().add(new Label("Group Block: "));
+                    rightBox.getChildren().add(new Label(e.getGroupBlock()));
+                }
+                if(e.getDensity() != null) {
+                    leftBox.getChildren().add(new Label("Density: "));
+                    rightBox.getChildren().add(new Label(String.valueOf(e.getDensity())));
+                }
+                if(e.getMeltingPoint() != null) {
+                    leftBox.getChildren().add(new Label("Melting Point: "));
+                    rightBox.getChildren().add(new Label(String.valueOf(e.getMeltingPoint())));
+                }
+                if(e.getBoilingPoint() != null) {
+                    leftBox.getChildren().add(new Label("Boiling Point: "));
+                    rightBox.getChildren().add(new Label(String.valueOf(e.getBoilingPoint())));
+                }
+                if(e.getVanDelWaalsRadius() != null) {
+                    leftBox.getChildren().add(new Label("Van der Waals Radius: "));
+                    rightBox.getChildren().add(new Label(String.valueOf(e.getVanDelWaalsRadius())));
+                }
+                if(e.getYearDiscovered() != null) {
+                    leftBox.getChildren().add(new Label("Year Discovered: "));
+                    rightBox.getChildren().add(new Label(String.valueOf(e.getYearDiscovered())));
+                }
+                if(e.getOxidationStates() != null) {
+                    leftBox.getChildren().add(new Label("Oxidation States: "));
+                    StringBuilder oxStates = new StringBuilder();
+                    for (int state : e.getOxidationStates()) {
+                        oxStates.append(state).append(" ");
+                    }
+                    rightBox.getChildren().add(new Label(oxStates.toString().trim()));
+                }
+
+
+                contentHBox.getChildren().addAll(leftBox, rightBox);
+                contentBox.getChildren().addAll(detailsLabel, contentHBox);
+
+                popup.getContent().addAll(contentBox);
+                popup.setWidth(300);
+                popup.setHeight(300);
+                popup.setAutoHide(true);
+                popup.show(element.getScene().getWindow());
+                break;
+            }
+        }
+    }
 
     @FXML
     public void handleSearch(){
@@ -54,6 +169,13 @@ public class PeriodicTableController implements Initializable {
 
         if(foundCount == 0){
             //alert user that no elements were found
+
+            Popup popup = new Popup();
+            Label messageLabel = new Label("No elements found for \"" + query + "\"");
+            messageLabel.setStyle("-fx-background-color: white; -fx-border-color: black; -fx-padding: 10;");
+            popup.getContent().add(messageLabel);
+            popup.setAutoHide(true);
+            popup.show(searchField.getScene().getWindow());
         }
     }
 
@@ -96,6 +218,9 @@ public class PeriodicTableController implements Initializable {
 
             StackPane stackPane = new StackPane();
             stackPane.getChildren().addAll(rectangle, symbolLabel, nameLabel, atomicNumberLabel);
+
+            // Click event to show element details
+            stackPane.setOnMouseClicked(this::showElementDetails);
 
             if(i == 0) {
                 periodicGrid.add(stackPane, 0, 0);

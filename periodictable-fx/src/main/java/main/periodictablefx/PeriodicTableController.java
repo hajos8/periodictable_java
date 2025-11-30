@@ -23,6 +23,8 @@ import java.util.ResourceBundle;
 import static javafx.geometry.Pos.*;
 
 public class PeriodicTableController implements Initializable {
+    public static boolean isRunningTest = false;
+
     public static ArrayList<Element> elements = new ArrayList<>();
 
     @FXML TextField searchField;
